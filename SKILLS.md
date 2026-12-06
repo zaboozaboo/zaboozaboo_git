@@ -1,36 +1,59 @@
-# 게임 제작용 Claude 스킬
+# 게임 제작용 스킬 (Claude + GPT 공용)
 
-`.claude/skills/` 안의 스킬은 이 저장소를 연 Claude Code 세션에서 자동으로 쓸 수 있습니다.
-모든 프로젝트(전역)에서 쓰려면 내 컴퓨터에서 아래를 실행하세요.
+모든 스킬은 무료(MIT)이고, GPT 이미지는 유료 API 대신 ChatGPT 계정(Codex 로그인)으로 생성합니다.
+
+## 폴더 구조
+
+```
+.agents/skills/          ← 원본. Codex(GPT)가 읽는 표준 위치
+  pixel-art-studio/
+  pixeltamer/
+  pixelize/
+.claude/skills  →  ../.agents/skills   (링크. Claude Code가 읽음)
+```
+
+스킬은 양쪽 모두 `SKILL.md` 형식이라 한 폴더를 같이 씁니다. 이 저장소를 열면 Claude Code와 Codex 모두 자동으로 인식합니다.
+
+## 내 컴퓨터 전역 설치
 
 ```bash
-git clone https://github.com/zaboozaboo/zaboozaboo_git.git
+git clone -b ccr-c31ee43a-8h43v9 https://github.com/zaboozaboo/zaboozaboo_git.git
 cd zaboozaboo_git && bash install-skills.sh
-python3 -m pip install pillow openai
+python3 -m pip install pillow
+npm install -g @openai/codex && codex login
 ```
 
-Windows(PowerShell):
+`~/.agents/skills`(Codex)에 복사하고, `~/.claude/skills`(Claude)에는 링크를 만듭니다.
+
+Windows(PowerShell, 링크 대신 복사):
 
 ```powershell
-Copy-Item -Recurse -Force .claude\skills\* $HOME\.claude\skills\
+New-Item -ItemType Directory -Force $HOME\.agents\skills, $HOME\.claude\skills | Out-Null
+Copy-Item -Recurse -Force .agents\skills\* $HOME\.agents\skills\
+Copy-Item -Recurse -Force .agents\skills\* $HOME\.claude\skills\
 ```
 
-## 설치한 스킬
+## 스킬
 
-| 스킬 | 하는 일 | 필요한 것 | 출처 (MIT) |
+| 스킬 | 하는 일 | 비용 | 출처 (MIT) |
 | --- | --- | --- | --- |
-| `pixel-art-studio` | Claude가 도트를 한 픽셀씩 직접 찍고, 결과를 보고 고치기를 반복. 스프라이트, 타일셋, 애니메이션, 스프라이트시트+JSON 출력 | Python, Pillow | [Gamezxz/pixel-art-studio](https://github.com/Gamezxz/pixel-art-studio) |
-| `ai-pixel-art-image-generation` | GPT 이미지(gpt-image-2)로 생성한 뒤 도트화(Nearest 축소, 팔레트 제한, 알파 정리). Tiled 맵 출력 | `OPENAI_API_KEY`, openai, Pillow (배경 제거는 rembg 선택) | [ianlintner/ai-pixel-art-image-generation](https://github.com/ianlintner/ai-pixel-art-image-generation) |
+| `pixel-art-studio` | AI가 도트를 한 픽셀씩 직접 찍고 결과를 보며 수정. 스프라이트, 타일셋, 애니메이션, 스프라이트시트+JSON | 무료 (Pillow) | [Gamezxz/pixel-art-studio](https://github.com/Gamezxz/pixel-art-studio) |
+| `pixeltamer` | GPT 이미지 생성·편집·합성. `codex` 백엔드로 ChatGPT 계정 사용 | API 비용 없음 (ChatGPT 계정 한도 사용) | [gabelul/pixeltamer-gpt-image-skill](https://github.com/gabelul/pixeltamer-gpt-image-skill) |
+| `pixelize` | 생성한 이미지를 진짜 도트로 변환 (Nearest 축소, 팔레트 제한, 알파 정리, 외곽선) | 무료, 오프라인 | [ianlintner/ai-pixel-art-image-generation](https://github.com/ianlintner/ai-pixel-art-image-generation)의 pixelize.py만 분리 |
 
-사용 예: "32x32 기사 캐릭터 걷기 애니메이션 도트로 그려줘", "GPT로 숲 타일셋 만들어서 16x16 도트로 바꿔줘"
+추천 흐름: `pixeltamer`로 생성 → `pixelize`로 32x32·db32 도트화 → 기존 타일 옆에서 1배율로 확인. 처음부터 도트로 그릴 땐 `pixel-art-studio`.
 
-## 검토했지만 설치하지 않은 것
+## 무료로 쓰기 위한 주의
+
+- `OPENAI_API_KEY`를 설정하지 마세요. 키가 있으면 pixeltamer가 유료 API를 먼저 씁니다. 확실히 하려면 `export PIXELTAMER_BACKEND=codex`.
+- `--backend codex-images`는 쓰지 마세요. ChatGPT 내부 경로를 직접 호출하는 비공식 방식입니다. 기본 `codex` 백엔드는 공식 Codex CLI의 이미지 생성 기능을 씁니다.
+- Codex 이미지 생성은 ChatGPT 요금제의 사용 한도 안에서 동작합니다. 플랜별 한도는 OpenAI 정책을 따릅니다.
+
+## 검토했지만 넣지 않은 것
 
 | 스킬 | 이유 |
 | --- | --- |
-| [gabelul/pixeltamer](https://github.com/gabelul/pixeltamer-gpt-image-skill) | 범용 이미지 생성은 우수. 단 API 키 없이 쓰는 모드가 ChatGPT 내부 경로(chatgpt.com/backend-api)를 Codex 로그인 토큰으로 호출하는 비공식 방식이라 제외. 포스터·UI 등 일반 이미지가 필요하면 추가 고려 |
-| [crsolver/claude-pxl](https://github.com/crsolver/claude-pxl) | 좋은 도트 DSL이지만 pixel-art-studio와 역할이 겹치고 Node 22.18+ 필요 |
-| [kitao/pyxel-skill](https://github.com/kitao/pyxel-skill) | Pyxel 엔진 전용. Pyxel로 레트로 게임을 만들 때만 추가 |
-| [dshark3y/gpt-image-2-skill](https://github.com/dshark3y/gpt-image-2-skill) | 라이선스 표기 없음 |
-
-모든 스킬은 무료(MIT)입니다. 단 GPT 이미지 생성은 OpenAI API 사용료가 따로 듭니다.
+| ai-pixel-art-image-generation (전체) | 생성 부분이 유료 API 키 전용. 무료인 도트화 부분만 `pixelize`로 분리 |
+| [crsolver/claude-pxl](https://github.com/crsolver/claude-pxl) | pixel-art-studio와 역할이 겹치고 Node 22.18+ 필요 |
+| [kitao/pyxel-skill](https://github.com/kitao/pyxel-skill) | Pyxel 엔진 전용 |
+| [dshark3y/gpt-image-2-skill](https://github.com/dshark3y/gpt-image-2-skill) | 유료 API 전용, 라이선스 표기 없음 |

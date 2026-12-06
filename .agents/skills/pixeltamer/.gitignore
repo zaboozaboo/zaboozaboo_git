@@ -1,0 +1,40 @@
+node_modules/
+*.log
+.DS_Store
+._*
+.env
+.env.local
+.env.*.local
+
+# pixeltamer runtime
+.pixeltamer/
+.pixeltamer-cache/
+
+# generated images during local testing
+/scratch/
+/tmp/
+*.generated.png
+
+# python bytecode (left by py_compile smoke tests)
+__pycache__/
+.___pycache__
+*.pyc
+
+# editor
+.vscode/
+.idea/
+*.swp
+
+# agent / orchestrator state
+.omc/
+.omx/
+.github/assets/.omx/
+.claude/local/
+.claude-mem/
+.pi/
+
+# local smoke-test scratch
+.tmp-smoke/
+
+# Eval run artifacts — the suite is checked in, the results aren't.
+evals/results/
