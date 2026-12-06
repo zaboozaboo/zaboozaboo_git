@@ -43,6 +43,10 @@ allowed-tools:
   - AskUserQuestion
 ---
 
+> **COST RULE (this install): no extra charges.** Always pass `--backend codex` (ChatGPT subscription via the official codex CLI).
+> Never use `--backend api` (paid OpenAI API) or `--backend codex-images` (unofficial route), even if `OPENAI_API_KEY` is set.
+> If codex is not installed, not logged in, or the plan's usage limit is reached, stop and tell the user. Do not fall back to another backend.
+
 # pixeltamer — generate, edit, and compose images with GPT Image
 
 Image generation that actually does what you asked for. Three backends so you don't have to pick a side: bring an OpenAI API key, use the codex CLI signed in to your ChatGPT subscription (agent-driven), or hit the ChatGPT image service directly with the same subscription token (`--backend codex-images`). The API backend defaults to `gpt-image-2.6-flare` and accepts `--model`; Codex selects its image model server-side. Same skill, same prompts, your choice of how to pay.

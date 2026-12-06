@@ -45,7 +45,9 @@ Copy-Item -Recurse -Force .agents\skills\* $HOME\.claude\skills\
 
 ## 무료로 쓰기 위한 주의
 
-- `OPENAI_API_KEY`를 설정하지 마세요. 키가 있으면 pixeltamer가 유료 API를 먼저 씁니다. 확실히 하려면 `export PIXELTAMER_BACKEND=codex`.
+- pixeltamer의 `SKILL.md` 맨 위에 "항상 `--backend codex`, 유료 API 금지, 한도 도달 시 멈추고 알릴 것" 규칙을 넣어 고정했습니다.
+- 추가로 셸 설정에 `export PIXELTAMER_BACKEND=codex`를 넣으면 직접 실행할 때도 고정됩니다. `OPENAI_API_KEY`는 만들지 마세요(종량제 과금).
+- 한도를 다 쓰면 ChatGPT/Codex 화면에서 추가 크레딧 구매를 권할 수 있는데, 구매하지 않으면 다음 한도 초기화까지 기다리기만 하면 됩니다.
 - `--backend codex-images`는 쓰지 마세요. ChatGPT 내부 경로를 직접 호출하는 비공식 방식입니다. 기본 `codex` 백엔드는 공식 Codex CLI의 이미지 생성 기능을 씁니다.
 - Codex 이미지 생성은 ChatGPT 요금제의 사용 한도 안에서 동작합니다. 플랜별 한도는 OpenAI 정책을 따릅니다.
 
